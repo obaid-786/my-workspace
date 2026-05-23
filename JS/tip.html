@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>ammount</h1>
+    <input type="number" id ="amount">
+    <h1>tip percentage</h1>
+    <input type="number" id="tipPercentage">
+    <h3>Number of People</h3>
+    <button id ="increment">Increment</button>
+    <span id="numberOfPeople">1</span>
+    <button id="decrement">Decrement</button>
+    <h2>Amount to pay RS <span id="total">0</span></h2>
+</body>
+<script>
+    const amountInput = document.getElementById('amount');
+    const tipPercentaegeInput = document.getElementById('tipPercentage');
+    const incrementButton = document.getElementById('increment'); 
+    const decrementButton = document.getElementById('decrement');
+    const numberOfPeopleSpan = document.getElementById('numberOfPeople');
+    const result = document.getElementById('total');
+
+    let numberOfPeople = 1;
+    
+    const calculatebill = () => {       
+        const tipPercentage = Number(tipPercentaegeInput.value) / 100;
+        const tipammount = Number(amountInput.value) * tipPercentage;
+        const billammount = Number(amountInput.value) + tipammount;
+        const total = billammount / numberOfPeople;
+        result.innerText = total.toLocaleString("en-IN",{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        });
+    }
+    incrementButton.addEventListener('click', () => {
+        numberOfPeople++;
+        numberOfPeopleSpan.textContent = numberOfPeople;
+        calculatebill();
+    });
+    decrementButton.addEventListener('click',() =>{
+        if(numberOfPeople >1){
+            numberOfPeople--;
+            numberOfPeopleSpan.textContent = numberOfPeople;
+        }
+        calculatebill();
+    })
+    amountInput.addEventListener('input', calculatebill);
+    tipPercentageInput.addEventListener('input', calculatebill);
+</script>
+</html>

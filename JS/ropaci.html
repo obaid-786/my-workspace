@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            height: 100px;
+            width: 100px;
+            margin: 10px;
+            text-align: center;
+            font-size: 50px;
+            
+        }
+        #box1{
+            background-color: aqua;
+            
+        }
+        #box2{
+            background-color:gray;
+        }
+        #box3{
+            background-color: red;
+
+        }
+
+        #container{
+            display: flex;
+        }
+        #box4{
+            background-color: red;
+            height: 60px; width: 60px; text-align: center; padding: 20px 20px; font-size: 20px; 
+        }
+        #box5{
+            background-color: red;
+        }
+        #choosed{
+            display: none;
+        }
+        .show{
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    Select your choice 
+    <div id="container" >
+        <div class="box" id="box1" value ="rock">✊</div>
+        <div class="box" id="box2" value = "paper">🖐️</div>
+        <div class="box" id="box3" value = "scissor">👆</div>
+    </div>
+    <div id ="game">
+        <span>player 1 is</span>
+        <div id="pl1"></div>
+        <span >player 2 is</span>
+        <div id="pl2"></div>
+        <span>You chose</span> 
+        <div class="box" id="choosed"></div>
+        
+    </div>
+    <div id="box4">Reset Score</div>         
+    <div> Scorebord:
+        <span id="result">
+            0
+        </span>
+    </div>
+    <script>
+        const rock = document.getElementById("box1");
+        const paper = document.getElementById("box2");
+        const scissor = document.getElementById("box3");
+        const reset = document.getElementById("box4");
+        const result = document.getElementById("result");
+        const square = document.querySelectorAll(".box");
+        const userChoosed = document.getElementById("choosed");
+        let score = 0;
+        let userChoiceVal;
+        function  getUserChoice(){
+            square.forEach(box => {
+                box.addEventListener("click", () => {
+                    userChoiceVal = box.getAttribute("value");
+                    userChoosed.textContent = box.innerText;
+                    userChoosed.classList.toggle('show')
+                })
+            })
+        }
+        getUserChoice();
+        const user;
+        function encode(){
+            if(userChoiceVal === "rock" ){
+                user = 1;
+            }
+            else if(userChoiceVal === "paper"){
+                user =2;
+            }
+            else if(userChoiceVal === "scissor"){
+                user =3;
+            }
+        }
+        const play = ()=> {
+            const ran1 = Math.trunc(((Math.random())*3));
+            const ran2 = Math.trunc(((Math.random())*3));
+            const bot1 = square[ran1].getAttribute("value"); 
+            const bot2 = square[ran1].getAttribute("value"); 
+            if (     )
+            console.log(ran)
+
+        }
+        reset.addEventListener("click", () => {
+            result.innerText = 0;
+            score = 0;
+        })
+    </script>
+</body>
+</html>

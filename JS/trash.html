@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        .box{
+            height: 100px;
+            width: 100px;
+            margin: 10px;
+            text-align: center;
+            font-size: 50px;
+            cursor: pointer;
+        }
+        #box1{
+            background-color: aqua;
+        }
+        #box2{
+            background-color:gray;
+        }
+        #box3{
+            background-color: red;
+        }
+        #container{
+            display: flex;
+        }
+        #box4{
+            background-color: red;
+            height: 60px; width: 60px; text-align: center; padding: 20px 20px; font-size: 20px; 
+            cursor: pointer;
+        }
+        #box5{
+            background-color: red;
+        }
+        .boxchoosed{
+            display: none;
+        }
+        .show{
+            display: block;
+        }
+        #pl1, #pl2{
+            font-size: 50px;
+            margin: 10px;
+        }
+        #game{
+            margin: 20px 0;
+        }
+        #result{
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    Select your choice 
+    <div id="container" >
+        <div class="box" id="box1" value="rock">✊</div>
+        <div class="box" id="box2" value="paper">🖐️</div>
+        <div class="box" id="box3" value="scissor">✌️</div>
+    </div>
+    <div id="game">
+        <span>player 1 is</span>
+        <div id="pl1"></div>
+        <span>player 2 is</span>
+        <div id="pl2"></div>
+        <span>You chosed</span> 
+        <div class="boxchoosed" id="choosed"></div>
+    </div>
+    <div id="box4">Reset Score</div>         
+    <div>Scoreboard:
+        <span id="result">0</span>
+    </div>
+    <div id="statement"></div>
+    <script>
+        const box1 = document.getElementById("box1");
+        const box2 = document.getElementById("box2");
+        const box3 = document.getElementById("box3");
+        const reset = document.getElementById("box4");
+        const result = document.getElementById("result");
+        const pl1Div = document.getElementById("pl1");
+        const pl2Div = document.getElementById("pl2");
+        const choosedDiv = document.getElementById("choosed");
+        const statement = document.getElementById("statement");
+        
+        let score = 0;
+        let userChoice = "";
+        
+        const emojiMap = {
+            rock: "✊",
+            paper: "🖐️",
+            scissor: "✌️"
+        };
+        
+        function getBotChoice() {
+            const choices = ["rock", "paper", "scissor"];
+            const random = Math.floor(Math.random() * 3);
+            return choices[random];
+        }
+        
+        function determineWinner(user, bot1, bot2) {
+            if (user === bot1 && user === bot2) return "draw";
+            if (
+                (user === "rock" && bot1 === "scissor" && bot2 === "scissor") ||
+                (user === "paper" && bot1 === "rock" && bot2 === "rock") ||
+                (user === "scissor" && bot1 === "paper" && bot2 === "paper")
+            ) {
+                return "win";
+            }
+            return "lose";
+        }
+        
+        function playGame(choice) {
+            userChoice = choice;
+            choosedDiv.textContent = emojiMap[choice];
+            choosedDiv.classList.add("show");
+            
+            const botChoice1 = getBotChoice();
+            const botChoice2 = getBotChoice();
+            pl1Div.textContent = emojiMap[botChoice1];
+            pl2Div.textContent = emojiMap[botChoice2];
+            
+            const winner = determineWinner(choice, botChoice1, botChoice2);
+            
+            if (winner === "win") {
+                score++;
+                statement.textContent = "You win! +1 point.";
+                result.textContent = score;
+            } else if (winner === "lose") {
+                statement.textContent = "You lose! -1 point.";
+                score--;
+                result.textContent = score;
+            }
+            // draw: score unchanged
+        }
+        
+        box1.addEventListener("click", () => playGame("rock"));
+        box2.addEventListener("click", () => playGame("paper"));
+        box3.addEventListener("click", () => playGame("scissor"));
+        
+        reset.addEventListener("click", () => {
+            score = 0;
+            result.textContent = "0";
+            choosedDiv.classList.remove("show");
+            choosedDiv.textContent = "";
+            pl1Div.textContent = "";
+            pl2Div.textContent = "";
+            userChoice = "";
+        });
+    </script>
+</body>
+</html>

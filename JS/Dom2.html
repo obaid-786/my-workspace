@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id ="container" style="display: flex;">
+        <button class="box" id ="red" value="red" style=" text-align: center; background-color: red ; height: 100px; width: 100px;"></button>
+        <button class="box" id ="green" value="green" style="text-align: center; background-color: green ; height: 100px; width: 100px;"></button>
+        <button class="box" id ="blue" value="blue" style=" text-align: center; background-color: blue ; height: 100px; width: 100px;" ></button>
+    </div>
+    <button id="reset" style="height: 30px; width: 50px;">Reset</button>
+    <script>
+        const squares = document.querySelectorAll(".box");
+        const clickCounter = {red:0, green:0, blue:0};
+        squares.forEach(square => {
+            square.onclick =() => {
+                clickCounter[square.value]++;
+                square.innerText = clickCounter[square.value];
+            }
+        })
+        const res = document.getElementById("reset");
+        res.onclick = () => {
+            clickCounter.red ="0";
+            clickCounter.green = 0;
+            clickCounter.blue = 0;
+            squares.forEach(square => square.innerText = "");
+        }
+    </script>
+</body>
+</html>

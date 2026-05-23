@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM manupulation</title>
+</head>
+<body>
+    <div id ="headHTML">
+        <h1 id ="InHTML">DOM manupulation</h1>
+    </div>
+    <div id ="container" style="display: flex;">
+        <button class="box" id ="red" value="red1" style=" text-align: center; background-color: red ; height: 100px; width: 100px;"><h1>red box</h1></button>
+        <button class="box" id ="green" value="green1" style="text-align: center; background-color: green ; height: 100px; width: 100px;"><h1>green</h1></button>
+        <button class="box" id ="blue" value="blue1" style=" text-align: center; background-color: blue ; height: 100px; width: 100px;" > <h1>blue</h1></button>
+    </div>
+    <script>
+        // const conten = document.getElementById("headHTML");
+        // conten.innerHTML ='<h1>DOM manupulation using javascrict </h1>';
+        // const ver1 = document.getElementById("red").innerText;
+        // ver1.innerText="green";
+        // console.log(ver1.innerText);
+        // redDiv = document.getElementById("red");
+        // yloDiv = document.getElementById("green");
+        // bluDiv = document.getElementById("blue");
+        // redDiv.onclick = ()=>{
+        //     console.log("red box is clicked");
+        // }
+        const square = document.querySelectorAll(".box");
+        // console.log(square);
+        // console.log(square[0].value);
+        // square.forEach((box)=> console.log(box.value));
+        square.forEach(boxs => {
+            boxs.onclick = ()=>console.log(boxs.value)
+        });
+        </script>
+</body>
+</html>

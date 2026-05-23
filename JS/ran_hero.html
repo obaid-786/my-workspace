@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Superhero Image</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f0f0f0;
+        }
+        #hero-img {
+            margin: 20px auto;
+            width: 300px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: #ddd;
+            display: block;
+        }
+        #hero-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #333;
+        }
+        button {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #e84118;
+            transform: scale(1.02);
+        }
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>🦸‍♂️ Random Superhero Image API</h1>
+    <div>
+        <img id="hero-img" src="" alt="Superhero will appear here">
+        <div id="hero-name"></div>
+        <button id="random-btn">⚡ Get random hero</button>
+    </div>
+
+    <script>
+        // API endpoint that returns a JSON list of all superheroes
+        const API_URL = "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/all.json";
+        
+        let heroesList = [];    // store all heroes after fetching
+        const imgElement = document.getElementById('hero-img');
+        const nameElement = document.getElementById('hero-name');
+        const button = document.getElementById('random-btn');
+
+        // Function to fetch all heroes (run once when page loads)
+        async function loadHeroes() {
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Network error');
+                heroesList = await response.json();
+                console.log(`Loaded ${heroesList.length} superheroes`);
+                // After loading, show a random hero immediately
+                showRandomHero();
+            } catch (error) {
+                console.error('Failed to load heroes:', error);
+                nameElement.textContent = '⚠️ Failed to load heroes. Check your internet.';
+            }
+        }
+
+        // Display a random hero from the loaded list
+        function showRandomHero() {
+            if (!heroesList.length) {
+                // If list not loaded yet, try again later
+                nameElement.textContent = 'Loading heroes...';
+                return;
+            }
+            
+            // Pick random index
+            const randomIndex = Math.floor(Math.random() * heroesList.length);
+            const hero = heroesList[randomIndex];
+            
+            // Set image src (using large version from Akabab CDN)
+            // The API provides: hero.images.lg, .md, .sm, .xs
+            imgElement.src = hero.images.lg;
+            imgElement.alt = `${hero.name} image`;
+            
+            // Display hero name and other info (optional)
+            nameElement.innerHTML = `${hero.name} <span style="font-size:16px; color:#666;">(${hero.appearance.gender || '?'})</span>`;
+            
+            // Log for debugging
+            console.log(`Random hero: ${hero.name} - ${hero.images.lg}`);
+        }
+
+        // Add click event to button
+        button.addEventListener('click', () => {
+            // Add a tiny animation / loading effect
+            button.classList.add('loading');
+            setTimeout(() => button.classList.remove('loading'), 300);
+            showRandomHero();
+        });
+
+        // Start: load all heroes once
+        loadHeroes();
+    </script>
+</body>
+</html>

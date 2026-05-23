@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {height: 200px;
+             width: 200px;}
+    </style>
+
+</head>
+<body>
+    <h3 id="dog_img" > <img src="" alt=""></h3>
+    <button id="button">Get random dog </button>
+    <script>
+        const button = document.getElementById('button');
+        const dogImg = document.getElementById('dog_img');
+        button.addEventListener('click', () => {
+            fetch("https://dog.ceo/api/breeds/image/random")
+            .then(response => response.json())
+            .then(data => {
+                dogImg.innerHTML = `<img src = "${data.message}" alt = "Random Dog"/ >`
+            })
+        });
+    </script>
+</body>
+</html>
